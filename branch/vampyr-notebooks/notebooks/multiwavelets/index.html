@@ -1,0 +1,1042 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>An introduction to scaling and wavelet functions</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_lesson.css?v=e9df6548" />
+    <link rel="stylesheet" type="text/css" href="../../_static/term_role_formatting.css?v=4194e21c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=55b5f74b"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/minipres.js?v=a0d29692"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/multiwavelets';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+    <link rel="index" title="Index" href="../../genindex/" />
+    <link rel="search" title="Search" href="../../search/" />
+    <link rel="next" title="The Poisson equation" href="../poisson_equation/" />
+    <link rel="prev" title="Complex valued functions" href="../complex_functions/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search/"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/vampyr-logo.png" class="logo__image only-light" alt=" - Home"/>
+    <img src="../../_static/vampyr-logo.png" class="logo__image only-dark pst-js-only" alt=" - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../">
+                    VAMPyR coven
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../setup/">Setting up your system</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../introduction/">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function_representations/">Function representations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../complex_functions/">Complex valued functions</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">An introduction to scaling and wavelet functions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Demos</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../poisson_equation/">The Poisson equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../helmholtz_equation/">The Helmholtz equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hydrogen_atom/">Hydrogen atom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../helium_atom/">Helium atom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../beryllium_atom/">Beryllium atom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../H-atom-4c/">The Dirac equation for the Hydrogen atom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PCMSolvent/">Polarizable continuum model (PCM)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../harmonic_oscillator_evolution/">The Schrödinger equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_evolution_animations/">Time evolution in the complex plane</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../zbibliography/">Bibliography</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/MRChemSoft/vampyr-coven/main?urlpath=lab/tree/content/notebooks/multiwavelets.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="../../_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/MRChemSoft/vampyr-coven" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/MRChemSoft/vampyr-coven/edit/main/content/notebooks/multiwavelets.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/MRChemSoft/vampyr-coven/issues/new?title=Issue%20on%20page%20%2Fnotebooks/multiwavelets.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/multiwavelets.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>An introduction to scaling and wavelet functions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-projectors">Scaling Projectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wavelet-projectors">Wavelet Projectors</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="cell tag_hide-cell docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell content</p>
+<p class="expanded admonition-title">Hide code cell content</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="sd">"""An introduction to scaling and wavelet functions"""</span>
+
+<span class="n">__author__</span>    <span class="o">=</span> <span class="s2">"Magnar Bjørgve"</span>
+<span class="n">__credit__</span>    <span class="o">=</span> <span class="p">[</span><span class="s2">"Magnar Bjørgve"</span><span class="p">]</span>
+
+<span class="n">__date__</span>      <span class="o">=</span> <span class="s2">"2021-02-16"</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<section class="tex2jax_ignore mathjax_ignore" id="an-introduction-to-scaling-and-wavelet-functions">
+<h1>An introduction to scaling and wavelet functions<a class="headerlink" href="#an-introduction-to-scaling-and-wavelet-functions" title="Link to this heading">#</a></h1>
+<p>We build our <span class="math notranslate nohighlight">\(k+1\)</span> scaling functions <span class="math notranslate nohighlight">\(\{\phi_i\}_{i=0}^k\)</span> from either <a class="reference external" href="https://en.wikipedia.org/wiki/Legendre_polynomials">Legendre Polynomials</a> or <a class="reference external" href="https://en.wikipedia.org/wiki/Polynomial_interpolation">Interpolating Polynomials</a>.</p>
+<p>Where the Legendre polynomials are defined as</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+        L_0(x) &amp;= 1 \\
+        L_1(x) &amp;= x \\
+        L_2(x) &amp;= \frac{1}{2} \left( 3x^2 - 1\right)\\
+        L_3(x) &amp;= \frac{1}{2} \left( 5x^3 - 3x\right)  \\
+        L_{j+1}(x) &amp;= \frac{2j+1}{j+1} x L_j(x) - \frac{j}{j+1}L_{j-1}(x) 
+\end{align*}\]</div>
+<p>and they are orthogonal on <span class="math notranslate nohighlight">\([-1, 1]\)</span></p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+    \int_{-1}^1 L_i(x) L_j(x) \, dx = \frac{2}{2i + 1} \delta_{i, j}
+\end{align*}\]</div>
+<p>for (mostly) historical reasons do we define our basis on the interval <span class="math notranslate nohighlight">\([0,1]\)</span> so we shift
+it and normalize it. So we define our Legendre scaling functions <span class="math notranslate nohighlight">\(\{\phi_i^L\}_{i=0}^k\)</span> as</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+    \phi_j^L  (x) = \sqrt{2j + 1}L_j(2x - 1), \qquad x \in [0, 1]
+\end{align*}\]</div>
+<p>An alternative to the Legendre Scaling functions are the Interpolating scaling functions <span class="math notranslate nohighlight">\(\{\phi_i^I\}_{i=0}^k\)</span>.
+They are based upon the Legendre scaling functions and it’s roots <span class="math notranslate nohighlight">\(\{x_j\}_{j=0}^k\)</span> and weights <span class="math notranslate nohighlight">\(\{w_j\}_{j=0}^k\)</span> of the <a class="reference external" href="https://en.wikipedia.org/wiki/Gauss%E2%80%93Legendre_quadrature">Gauss–Legendre quadrature</a> of order <span class="math notranslate nohighlight">\(k+1\)</span> and they are constructed as the linear combinations</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+\phi_j^I (x) = \sqrt{w_j} \sum_{i=0}^k \phi_i^L (x_j) \phi_i^L (x) &amp;&amp; x \in [0, 1]  
+\end{align*}\]</div>
+<p>When you use VAMPyR you choose to either use the Legendre or Interpolating basis as the scaling
+function, and in practice developers never need to touch the basis. But for educational purposes
+it is possible to get access to the scaling functions in VAMPyR.</p>
+<p>For that purpose let’s plot the Legendre Functions</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">vampyr</span><span class="w"> </span><span class="kn">import</span> <span class="n">vampyr3d</span> <span class="k">as</span> <span class="n">vp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Begin with import the LegendreBasis</span>
+<span class="c1"># Note: Change the import to InterpolatingBasis if you want to do the</span>
+<span class="c1"># same analysis using the InterpolatingBasis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vampyr</span><span class="w"> </span><span class="kn">import</span> <span class="n">LegendreBasis</span>
+<span class="n">k</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">basis_set</span> <span class="o">=</span> <span class="n">LegendreBasis</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="n">k</span><span class="p">)</span> <span class="c1"># Set the highest polynomial order, k.</span>
+<span class="n">scaling</span> <span class="o">=</span> <span class="n">basis_set</span><span class="o">.</span><span class="n">scaling</span> <span class="c1"># Get the scaling basis</span>
+
+<span class="c1"># Plot the scaling basis</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">scaling</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">2</span><span class="p">)([</span><span class="n">_</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span> <span class="c1"># Vary the order i up to k + 1</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/7efef0c25b86d1e6befa3840e02497feacfa87ae46a25d2efadf8f349e01f62c.png" src="../../_images/7efef0c25b86d1e6befa3840e02497feacfa87ae46a25d2efadf8f349e01f62c.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Here we show multiple scaling functions in one figure</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">scaling</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">)([</span><span class="n">_</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>    
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/f7747a4271f764b64fde03b9da09e04aa2712f1b221afdf8d30987a167115323.png" src="../../_images/f7747a4271f764b64fde03b9da09e04aa2712f1b221afdf8d30987a167115323.png" />
+</div>
+</div>
+<p>The scaling functions can also be compressed and dilated. These are defined as</p>
+<div class="amsmath math notranslate nohighlight" id="equation-39a64613-fd59-489f-89f1-d9191f9fbce1">
+<span class="eqno">(1)<a class="headerlink" href="#equation-39a64613-fd59-489f-89f1-d9191f9fbce1" title="Permalink to this equation">#</a></span>\[\begin{align}
+    \phi_{i, l}^n(x) &amp;= 2^{n/2} \phi_i(2^nx - l)
+\end{align}\]</div>
+<p>here <span class="math notranslate nohighlight">\(i\)</span> is the polynomial order, <span class="math notranslate nohighlight">\(n\)</span> is the scale and <span class="math notranslate nohighlight">\(l\)</span> is the translation index.</p>
+<p>Below do we have an example of a scaling function plotted, play with the order of
+the polynomial <span class="math notranslate nohighlight">\(i\)</span>, the scale <span class="math notranslate nohighlight">\(n\)</span> and the translation index to see how it behaves.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Vary i, l and n to see how the function changes</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">scaling</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">)([</span><span class="n">_</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/a7cef3a328cc50f6c4162f8b7aa0ab9634f48caf9f285ad6fda42112784858d5.png" src="../../_images/a7cef3a328cc50f6c4162f8b7aa0ab9634f48caf9f285ad6fda42112784858d5.png" />
+</div>
+</div>
+<p>Next let’s introduce our wavelet function <span class="math notranslate nohighlight">\(\psi_{i, l}^n\)</span> are polynomials functions designed following Alpert’s
+construction <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../zbibliography/#id9" title="B Alpert, G Beylkin, D Gines, and L Vozovoi. Adaptive Solution of Partial Differential Equations in Multiwavelet Bases. J. Comput. Phys., 182(1):149–190, October 2002. URL: https://www.sciencedirect.com/science/article/pii/S0021999102971603, doi:10.1006/jcph.2002.7160.">ABGV02</a>]</span>. They are connected to the scaling functions through the two-scale difference relation:</p>
+<div class="amsmath math notranslate nohighlight" id="equation-2d2efafe-ca26-48d9-bab9-4e57ce0c4c24">
+<span class="eqno">(2)<a class="headerlink" href="#equation-2d2efafe-ca26-48d9-bab9-4e57ce0c4c24" title="Permalink to this equation">#</a></span>\[\begin{align}
+\phi_i(x) = \sqrt{2} \sum_j h^{(0)}_{ij} \phi_j(2x) + h^{(1)}_{ij} \phi_j(2x-1) \\
+\psi_i(x) = \sqrt{2} \sum_j g^{(0)}_{ij} \phi_j(2x) + g^{(1)}_{ij} \phi_j(2x-1) \\
+\end{align}\]</div>
+<p>where <span class="math notranslate nohighlight">\(h^{(0)}_{ij}, h^{(1)}_{ij}\)</span> and <span class="math notranslate nohighlight">\(h^{(0)}_{ij}, h^{(1)}_{ij}\)</span> and <span class="math notranslate nohighlight">\(g^{(0)}_{ij}, g^{(1)}_{ij}\)</span>
+are components of the filter matrices <span class="math notranslate nohighlight">\(H^{(0)}, H^{(1)}, G^{(0)}\)</span> and <span class="math notranslate nohighlight">\(G^{(1)}\)</span>.
+In the following do we have the same figures as above only for the wavelet functions.</p>
+<p>Properties to note is the symmetric/asymmetric nature by varying <span class="math notranslate nohighlight">\(i\)</span>, also note that the
+wavelet functions change depending on the number of scaling/wavelet functions <span class="math notranslate nohighlight">\(k+1\)</span>. And that
+they stay the same if we change between Legendre and Interpolating polynomials. The reason for the
+latter is that the wavelets are the same, what changes are the filter matrices.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">wavelet</span> <span class="o">=</span> <span class="n">basis_set</span><span class="o">.</span><span class="n">wavelet</span>
+
+<span class="c1"># Plot the scaling basis</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">wavelet</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">2</span><span class="p">)([</span><span class="n">_</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span> <span class="c1"># Vary the order i up to k + 1</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/ff730d971c0c68e144b00e13609a1c6ab41f81a8caed8a00831090ff116dd292.png" src="../../_images/ff730d971c0c68e144b00e13609a1c6ab41f81a8caed8a00831090ff116dd292.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Here we show multiple wavelet functions in one figure</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">wavelet</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">)([</span><span class="n">_</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/72d02538dc67ba24c9537aa3f30ad1e0e88aaf573ab17e3003cd747dfbfd07ef.png" src="../../_images/72d02538dc67ba24c9537aa3f30ad1e0e88aaf573ab17e3003cd747dfbfd07ef.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">wavelet</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">)([</span><span class="n">_</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/0cbd758a399bc98d5ad54c0362ac993f509f688d5e0c93392348c6ba131f669b.png" src="../../_images/0cbd758a399bc98d5ad54c0362ac993f509f688d5e0c93392348c6ba131f669b.png" />
+</div>
+</div>
+<section id="scaling-projectors">
+<h2>Scaling Projectors<a class="headerlink" href="#scaling-projectors" title="Link to this heading">#</a></h2>
+<p>Let’s introduce the Scaling Projectior <span class="math notranslate nohighlight">\(P^n_k\)</span>. This operator projects the function <span class="math notranslate nohighlight">\(f\)</span> onto the
+scaling basis <span class="math notranslate nohighlight">\(\{\phi_{j,l}^n\}\)</span>. I.e.,</p>
+<div class="amsmath math notranslate nohighlight" id="equation-971ae967-7f52-46f0-a781-8fed4a47a8a3">
+<span class="eqno">(3)<a class="headerlink" href="#equation-971ae967-7f52-46f0-a781-8fed4a47a8a3" title="Permalink to this equation">#</a></span>\[\begin{align}
+f^n(x) = P^n_k [f(x)] = \sum_{l=0}^{2^n-1} \sum_{j=0}^k s_{j, l}^{n,f} \phi_{j,l}^n(x) 
+\end{align}\]</div>
+<p>Let’s use it and plot some functions</p>
+<p>We begin with making an analytical gaussian function</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">vampyr</span><span class="w"> </span><span class="kn">import</span> <span class="n">vampyr3d</span> <span class="k">as</span> <span class="n">vp</span>
+
+<span class="n">r0</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">]</span>
+<span class="n">beta</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="c1"># Do 100 and 1000000</span>
+<span class="n">alpha</span> <span class="o">=</span> <span class="p">(</span><span class="n">beta</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mi">3</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">GaussFunc</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">beta</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">r0</span><span class="p">)</span>
+
+<span class="c1"># PS: They will show a better way to do analytical functions during the exercises.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mra</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">MultiResolutionAnalysis</span><span class="p">(</span><span class="n">box</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">order</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="n">P0</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">ScalingProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="c1"># P^0_k</span>
+<span class="n">P1</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">ScalingProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># P^1_k</span>
+<span class="n">P2</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">ScalingProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="c1"># P^2_k</span>
+<span class="n">P3</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">ScalingProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span> <span class="c1"># P^3_k</span>
+<span class="n">P4</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">ScalingProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span> <span class="c1"># P^4_k</span>
+
+<span class="n">f0</span> <span class="o">=</span> <span class="n">P0</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#f^0 = P^0_k[f]</span>
+<span class="n">f1</span> <span class="o">=</span> <span class="n">P1</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#f^1 = P^1_k[f]</span>
+<span class="n">f2</span> <span class="o">=</span> <span class="n">P2</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#f^2 = P^2_k[f]</span>
+<span class="n">f3</span> <span class="o">=</span> <span class="n">P3</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#f^3 = P^3_k[f]</span>
+<span class="n">f4</span> <span class="o">=</span> <span class="n">P4</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#f^4 = P^4_k[f]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Next let’s show you what the basis we project onto looks like</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">scaling</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">)([</span><span class="n">x</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/f7747a4271f764b64fde03b9da09e04aa2712f1b221afdf8d30987a167115323.png" src="../../_images/f7747a4271f764b64fde03b9da09e04aa2712f1b221afdf8d30987a167115323.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot f and f^n along the x axis, through the centre of the Gaussian</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_f_fn</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">y_max</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="n">f</span><span class="p">([</span><span class="n">_</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"$f$"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="n">fn</span><span class="p">([</span><span class="n">_</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"$f^</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">$"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="o">*</span><span class="n">y_max</span><span class="p">,</span> <span class="n">y_max</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="n">plot_f_fn</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">f0</span><span class="p">,</span> <span class="n">alpha</span><span class="o">*</span><span class="mf">1.1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_f_fn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">f1</span><span class="p">,</span> <span class="n">alpha</span><span class="o">*</span><span class="mf">1.1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_f_fn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">f2</span><span class="p">,</span> <span class="n">alpha</span><span class="o">*</span><span class="mf">1.1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="wavelet-projectors">
+<h2>Wavelet Projectors<a class="headerlink" href="#wavelet-projectors" title="Link to this heading">#</a></h2>
+<p>Next let’s introduce the Wavelet Projector <span class="math notranslate nohighlight">\(Q^n_k\)</span>. This operator projects the function <span class="math notranslate nohighlight">\(f\)</span> onto the
+wavelet basis <span class="math notranslate nohighlight">\(\{\psi_{j,l}^n\}\)</span>. I.e.,</p>
+<div class="amsmath math notranslate nohighlight" id="equation-2afb8230-bcc0-4a99-97d7-e60e2af3411e">
+<span class="eqno">(4)<a class="headerlink" href="#equation-2afb8230-bcc0-4a99-97d7-e60e2af3411e" title="Permalink to this equation">#</a></span>\[\begin{align}
+df^n(x) = Q^n_k [f(x)] = \sum_{l=0}^{2^n-1} \sum_{j=0}^k w_{j, l}^{n,f} \psi_{j,l}^n(x) 
+\end{align}\]</div>
+<p>The Wavelet Projector <span class="math notranslate nohighlight">\(Q^n_k\)</span> is related to the Scaling Projector <span class="math notranslate nohighlight">\(P^n_k\)</span> through the relation</p>
+<div class="amsmath math notranslate nohighlight" id="equation-a8a3653a-501b-4c27-90c4-7d6e243afced">
+<span class="eqno">(5)<a class="headerlink" href="#equation-a8a3653a-501b-4c27-90c4-7d6e243afced" title="Permalink to this equation">#</a></span>\[\begin{align}
+P^{n+1}_k = P^n_k + Q^n_k
+\end{align}\]</div>
+<p>This leads to the following relation</p>
+<div class="amsmath math notranslate nohighlight" id="equation-cad21317-5ec1-4259-af14-9651a9387c2e">
+<span class="eqno">(6)<a class="headerlink" href="#equation-cad21317-5ec1-4259-af14-9651a9387c2e" title="Permalink to this equation">#</a></span>\[\begin{align}
+P^{n+1}_k = P^0_k + Q^n_k + Q^{n-1}_k +... + Q^0_k
+\end{align}\]</div>
+<p>Which means we can write the function projection <span class="math notranslate nohighlight">\(f^N\)</span> as</p>
+<div class="amsmath math notranslate nohighlight" id="equation-0fadb1c7-d3c0-434b-aa0d-a59c397dc44c">
+<span class="eqno">(7)<a class="headerlink" href="#equation-0fadb1c7-d3c0-434b-aa0d-a59c397dc44c" title="Permalink to this equation">#</a></span>\[\begin{align}
+f^N(x) = P^0_k [f(x)] + \sum_{n=0}^{N-1} Q^n_k [f(x)]
+\end{align}\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Q0</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">WaveletProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="c1"># Q^0_k</span>
+<span class="n">Q1</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">WaveletProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># Q^1_k</span>
+<span class="n">Q2</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">WaveletProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="c1"># Q^2_k</span>
+<span class="n">Q3</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">WaveletProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="c1"># Q^3_k</span>
+<span class="n">Q4</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">WaveletProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="c1"># Q^4_k</span>
+
+<span class="n">df0</span> <span class="o">=</span> <span class="n">Q0</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#df^0 = Q^0_k[f]</span>
+<span class="n">df1</span> <span class="o">=</span> <span class="n">Q1</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#df^0 = Q^0_k[f]</span>
+<span class="n">df2</span> <span class="o">=</span> <span class="n">Q2</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#df^0 = Q^0_k[f]</span>
+<span class="n">df3</span> <span class="o">=</span> <span class="n">Q3</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#df^0 = Q^0_k[f]</span>
+<span class="n">df4</span> <span class="o">=</span> <span class="n">Q4</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1">#df^0 = Q^0_k[f]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot f^n and df^n along the same line</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_fn_df</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">dfn</span><span class="p">,</span> <span class="n">y_max</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="n">fn</span><span class="p">([</span><span class="n">_</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"$f^</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">$"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="n">dfn</span><span class="p">([</span><span class="n">_</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">x</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"$df^</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">$"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="o">*</span><span class="n">y_max</span><span class="p">,</span> <span class="n">y_max</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="n">plot_fn_df</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">f0</span><span class="p">,</span> <span class="n">df0</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_fn_df</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f1</span><span class="p">,</span> <span class="n">df1</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_fn_df</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f2</span><span class="p">,</span> <span class="n">df2</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Next, we can try to look at some Adaptivity. Luca mentioned that we have very good error control,
+this can be employed to drastically reduce the work we need to do on our functions, while at the same time have high precision</p>
+<p>This is what happens when we apply adaptivity to our projector</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">r0</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">]</span>
+<span class="n">beta</span> <span class="o">=</span> <span class="mf">500.0</span> <span class="c1"># Do 500 then compare with P4</span>
+<span class="n">alpha</span> <span class="o">=</span> <span class="p">(</span><span class="n">beta</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mi">3</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">GaussFunc</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">beta</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">r0</span><span class="p">)</span>
+
+<span class="n">P_eps</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">ScalingProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="n">prec</span><span class="o">=</span><span class="mf">1.0e-3</span><span class="p">)</span>
+<span class="n">P2</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">ScalingProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">P4</span> <span class="o">=</span> <span class="n">vp</span><span class="o">.</span><span class="n">ScalingProjector</span><span class="p">(</span><span class="n">mra</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">f_eps</span> <span class="o">=</span> <span class="n">P_eps</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="n">f2</span> <span class="o">=</span> <span class="n">P2</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="n">f4</span> <span class="o">=</span> <span class="n">P4</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">f2</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">f2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">f_eps</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">vampyr.plotter</span><span class="w"> </span><span class="kn">import</span> <span class="n">grid_plotter</span>
+
+<span class="c1"># Uniform grid (DO f2 not f4, you'll blow up your laptop)</span>
+<span class="n">grid_plotter</span><span class="p">(</span><span class="n">f2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">grid_plotter</span><span class="p">(</span><span class="n">f_eps</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "MRChemSoft/vampyr-coven",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../complex_functions/"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Complex valued functions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../poisson_equation/"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">The Poisson equation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-projectors">Scaling Projectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wavelet-projectors">Wavelet Projectors</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The contributors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, The contributors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
